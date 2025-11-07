@@ -26,7 +26,7 @@ const usersController = {
                 .find(query)
                 .sort({ createdAt: -1 })
                 .skip(skip)
-                .limit(Number(limit));
+                .limit(Number(limit)).select('-password');
 
             res.status(200).json({
                 success: true,

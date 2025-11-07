@@ -20,7 +20,7 @@ const authController = {
                 return res.status(400).json({ message: 'fields are required' });
             }
 
-            const admin = await userModel.findOne({ email, isAdmin: true });
+            const admin = await userModel.findOne({ email, isAdmin: true }).select('-passwords');
             if (!admin) {
                 return res.status(400).json({ message: 'Admin not found!' });
             }

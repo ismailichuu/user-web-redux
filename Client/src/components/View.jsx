@@ -116,6 +116,7 @@ function View() {
                 setEdit(false);
             })
             .catch(err => {
+                if(err === 'Token verification failed') return;
                 setErrors({ ...errors, email: err });
             });
     };
